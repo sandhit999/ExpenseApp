@@ -23,11 +23,11 @@ app.get('/users', authenticateUser, authorizeUser(['admin', 'moderator']), userC
 app.get('/users/account', authenticateUser, userCltr.account)
 
 // also protected route
-app.post('/api/categories', authenticateUser, categariesCltr.create)
-app.get('/api/categories', authenticateUser, categariesCltr.list)
-app.put('/api/categories/:id', authenticateUser, categariesCltr.update)
-app.delete('/api/categories/:id', authenticateUser, categariesCltr.remove)
-app.get('/api/categories/:id', authenticateUser, categariesCltr.show)
+app.post('/api/categories', authenticateUser, categariesCltr.create);
+app.get('/api/categories', authenticateUser, categariesCltr.list);
+app.put('/api/categories/:id', authenticateUser, categariesCltr.update);
+app.delete('/api/categories/:id', authenticateUser, categariesCltr.remove);
+app.get('/api/categories/:id', authenticateUser, categariesCltr.show);
 
 app.post('/api/expenses', authenticateUser, expenseCltr.create)
 app.get('/api/expenses', authenticateUser, authorizeUser(['admin', 'user']), expenseCltr.list)
